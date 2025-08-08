@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"httpserver/data"
 	"net/http"
 	"text/template"
 )
@@ -18,7 +19,7 @@ func handleTemplate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	html.Execute(w, "Hello")
+	html.Execute(w, data.GetAll())
 }
 func main() {
 	server := http.NewServeMux()
