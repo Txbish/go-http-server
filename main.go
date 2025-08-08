@@ -6,11 +6,12 @@ import (
 )
 
 func main() {
+	server := http.NewServeMux()
 
-	http.HandleFunc("/hello", func(w http.ResponseWriter, r *http.Request) {
+	server.HandleFunc("/hello", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("Hello From Go Program"))
 	})
-	err := http.ListenAndServe(":3333", nil)
+	err := http.ListenAndServe(":3333", server)
 	if err != nil {
 		fmt.Println("Error While Opening the Server: %v", err)
 	}
