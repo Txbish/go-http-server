@@ -3,15 +3,28 @@ package main
 import (
 	"fmt"
 	"net/http"
+	"text/template"
 )
 
+func handleHello(w http.ResponseWriter, r *http.Request) {
+	w.Write([]byte("Hello From Go Program"))
+}
+
+func handleTemplate(w http.ResponseWriter, r *http.Request) {
+	html, err := template.ParseFiles("template/index.tmpl")
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write([]byte("Internal Server Error"))
+		return
+	}
+
+	html.Execute(w, "Hello")
+}
 func main() {
 	server := http.NewServeMux()
 
-	server.HandleFunc("/hello", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("Hello From Go Program"))
-	})
-
+	server.HandleFunc("/hello", handleHello)
+	server.HandleFunc("/template", handleTemplate)
 	fs := http.FileServer(http.Dir("./public/public"))
 	server.Handle("/", fs)
 
