@@ -32,7 +32,7 @@ func main() {
 	fs := http.FileServer(http.Dir("./public/public"))
 	server.Handle("/", fs)
 
-	err := http.ListenAndServe(":3333", server)
+	err := http.ListenAndServe(":8080", server)
 	if err != nil {
 		fmt.Println("Error While Opening the Server: %v", err)
 	}
