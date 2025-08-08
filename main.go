@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"httpserver/api"
 	"httpserver/data"
 	"net/http"
 	"text/template"
@@ -26,6 +27,7 @@ func main() {
 
 	server.HandleFunc("/hello", handleHello)
 	server.HandleFunc("/template", handleTemplate)
+	server.HandleFunc("/api/exhibitions", api.Get)
 	fs := http.FileServer(http.Dir("./public/public"))
 	server.Handle("/", fs)
 
